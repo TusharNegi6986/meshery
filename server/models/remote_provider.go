@@ -4656,7 +4656,7 @@ func (l *RemoteProvider) SavePerformanceProfile(tokenString string, pp *Performa
 		return nil, err
 	}
 
-	if logProfile, sanitizeErr := SanitizePerformanceProfileCertData(data, false); sanitizeErr == nil {
+	if logProfile, sanitizeErr := SanitizePerformanceProfileCertData(data); sanitizeErr == nil {
 		l.Log.Debug(fmt.Sprintf("performance profile: %s, size: %d", logProfile, len(data)))
 	} else {
 		l.Log.Debug(fmt.Sprintf("performance profile size: %d", len(data)))
@@ -4689,7 +4689,7 @@ func (l *RemoteProvider) SavePerformanceProfile(tokenString string, pp *Performa
 	}
 
 	if resp.StatusCode == http.StatusOK || resp.StatusCode == http.StatusCreated {
-		if sanitized, sanitizeErr := SanitizePerformanceProfileCertData(bdr, false); sanitizeErr == nil {
+		if sanitized, sanitizeErr := SanitizePerformanceProfileCertData(bdr); sanitizeErr == nil {
 			l.Log.Info("performance profile sent to remote provider: ", string(sanitized))
 		} else {
 			l.Log.Info("performance profile sent to remote provider")
@@ -4697,7 +4697,7 @@ func (l *RemoteProvider) SavePerformanceProfile(tokenString string, pp *Performa
 		return bdr, nil
 	}
 
-	if sanitized, sanitizeErr := SanitizePerformanceProfileCertData(bdr, false); sanitizeErr == nil {
+	if sanitized, sanitizeErr := SanitizePerformanceProfileCertData(bdr); sanitizeErr == nil {
 		return sanitized, ErrPost(fmt.Errorf("failed to send performance profile to remote provider: %s", string(sanitized)), string(sanitized), resp.StatusCode)
 	}
 	return nil, ErrPost(fmt.Errorf("failed to send performance profile to remote provider"), "Perf Profile", resp.StatusCode)
@@ -4750,7 +4750,7 @@ func (l *RemoteProvider) GetPerformanceProfiles(tokenString string, page, pageSi
 		l.Log.Info("performance profiles retrieved from remote provider")
 		return bdr, nil
 	}
-	if sanitized, sanitizeErr := SanitizePerformanceProfileCertData(bdr, false); sanitizeErr == nil {
+	if sanitized, sanitizeErr := SanitizePerformanceProfileCertData(bdr); sanitizeErr == nil {
 		return nil, ErrPost(fmt.Errorf("failed to retrieve performance profile from remote provider"), string(sanitized), resp.StatusCode)
 	}
 	return nil, ErrPost(fmt.Errorf("failed to retrieve performance profile from remote provider"), "Perf Profile Page", resp.StatusCode)
@@ -4795,7 +4795,7 @@ func (l *RemoteProvider) GetPerformanceProfile(req *http.Request, performancePro
 		l.Log.Info("performance profile retrieved from remote provider")
 		return bdr, nil
 	}
-	if sanitized, sanitizeErr := SanitizePerformanceProfileCertData(bdr, false); sanitizeErr == nil {
+	if sanitized, sanitizeErr := SanitizePerformanceProfileCertData(bdr); sanitizeErr == nil {
 		return nil, ErrFetch(fmt.Errorf("failed to retrieve performance profile from remote provider"), string(sanitized), resp.StatusCode)
 	}
 	return nil, ErrFetch(fmt.Errorf("failed to retrieve performance profile from remote provider"), "Perf Profile :"+performanceProfileID, resp.StatusCode)
